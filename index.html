@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Álbum Panini FIFA World Cup 2026 — Rastreador de Estampas</title>
+<!-- Icono SVG embebido como favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23E8001A'/%3E%3Ctext y='.9em' font-size='80' x='10'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
+<!-- Apple Touch Icon (icono al guardar en pantalla de inicio iPhone/iPad) -->
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23E8001A'/%3E%3Ctext y='.85em' font-size='130' x='15'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
+<!-- Comportamiento de app en iOS -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Album 2026">
+<!-- Android / Chrome -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#E8001A">
+<!-- SEO y vista previa al compartir el enlace -->
+<meta name="description" content="Rastreador de estampas Panini FIFA World Cup 2026. Marca los cromos que ya tienes.">
+<meta property="og:title" content="Album Panini FIFA World Cup 2026">
+<meta property="og:description" content="Rastreador de estampas. Marca los cromos que ya tienes.">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E8001A;
+    --gold: #FFD700;
+    --gold2: #C9A84C;
+    --dark: #0a0a12;
+    --dark2: #12121e;
+    --card-bg: #1a1a2e;
+    --card-border: #2a2a45;
+    --text: #e8e8f0;
+    --muted: #888;
+    --green: #00c853;
+    --foil: linear-gradient(135deg, #ffd700, #ff8c00, #ff4500, #ff1493, #9400d3, #0000ff, #00ced1, #00ff00, #ffd700);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background stars */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,215,0,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 70%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 20%, rgba(255,215,0,0.3) 0%, transparent 100%),
+      radial-gradient(2px 2px at 40% 80%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 10% 60%, rgba(255,215,0,0.2) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    background: linear-gradient(180deg, #000 0%, #0d0d1a 60%, var(--dark) 100%);
+    border-bottom: 3px solid var(--gold2);
+    padding: 0;
+    overflow: hidden;
+    z-index: 10;
+  }
+
+  .header-stripe {
+    height: 6px;
+    background: repeating-linear-gradient(90deg, var(--red) 0px, var(--red) 33.33%, var(--gold) 33.33%, var(--gold) 66.66%, #004aad 66.66%, #004aad 100%);
+  }
+
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px 24px 24px;
+    text-align: center;
+    position: relative;
+  }
+
+  .trophy-emoji {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 0 20px rgba(255,215,0,0.6));
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px rgba(255,215,0,0.6)); }
+    50% { transform: scale(1.05); filter: drop-shadow(0 0 35px rgba(255,215,0,0.9)); }
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    letter-spacing: 4px;
+    line-height: 0.9;
+    color: var(--gold);
+    text-shadow: 0 0 40px rgba(255,215,0,0.4), 2px 2px 0 #000;
+  }
+
+  h1 span {
+    display: block;
+    font-size: 0.4em;
+    letter-spacing: 8px;
+    color: #aaa;
+    margin-top: 6px;
+  }
+
+  .header-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 10px;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--dark2);
+    border-bottom: 1px solid var(--card-border);
+    padding: 16px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    background: rgba(18,18,30,0.95);
+  }
+
+  .stats-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .stat-pill strong {
+    color: var(--gold);
+    font-size: 1.1rem;
+  }
+
+  .stat-pill.green strong { color: var(--green); }
+  .stat-pill.red strong { color: var(--red); }
+
+  .progress-bar-wrap {
+    flex: 1;
+    min-width: 200px;
+    height: 10px;
+    background: #222;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red), var(--gold));
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  .progress-pct {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    min-width: 60px;
+  }
+
+  /* CONTROLS */
+  .controls {
+    max-width: 1400px;
+    margin: 24px auto;
+    padding: 0 24px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 200px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-box:focus { border-color: var(--gold); }
+
+  .filter-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+
+  .filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .filter-btn.active { background: var(--gold); color: #000; border-color: var(--gold); font-weight: 700; }
+
+  .btn-reset {
+    background: transparent;
+    border: 1px solid var(--red);
+    border-radius: 8px;
+    padding: 10px 16px;
+    color: var(--red);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+
+  .btn-reset:hover { background: var(--red); color: #fff; }
+
+  /* MAIN CONTENT */
+  .main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+
+  /* GROUP HEADER */
+  .group-header {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 6px;
+    color: #000;
+    background: linear-gradient(90deg, var(--gold), var(--gold2));
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    margin-top: 32px;
+    text-shadow: none;
+    box-shadow: 0 4px 20px rgba(255,215,0,0.25);
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 40px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: linear-gradient(90deg, rgba(255,215,0,0.08) 0%, transparent 100%);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+
+  .section-header:hover { background: linear-gradient(90deg, rgba(255,215,0,0.13) 0%, transparent 100%); }
+
+  .section-flag {
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+
+  .section-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+  }
+
+  .section-count {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-left: auto;
+  }
+
+  .section-count span { color: var(--green); font-weight: 700; }
+
+  .section-mini-bar {
+    width: 80px;
+    height: 4px;
+    background: #222;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .section-mini-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 999px;
+    transition: width 0.3s;
+  }
+
+  .collapse-icon {
+    color: var(--muted);
+    font-size: 0.8rem;
+    transition: transform 0.2s;
+  }
+
+  .section.collapsed .collapse-icon { transform: rotate(-90deg); }
+
+  /* STICKER GRID */
+  .sticker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+  }
+
+  .section.collapsed .sticker-grid {
+    max-height: 0 !important;
+    opacity: 0;
+  }
+
+  /* STICKER CARD */
+  .sticker {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .sticker::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(255,255,255,0.03) 100%);
+    pointer-events: none;
+  }
+
+  .sticker:hover {
+    border-color: #444;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+
+  .sticker.owned {
+    background: linear-gradient(135deg, #0d2e1a, #0a2010);
+    border-color: #1a5c30;
+  }
+
+  .sticker.owned::after {
+    content: '✓';
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    color: var(--green);
+    font-size: 0.75rem;
+    font-weight: bold;
+  }
+
+  .sticker.foil-sticker {
+    background: linear-gradient(135deg, #1a1200, #2a1e00);
+    border-color: #5a4010;
+  }
+
+  .sticker.foil-sticker.owned {
+    background: linear-gradient(135deg, #2a1e00, #1a1200);
+    border-color: var(--gold2);
+    box-shadow: 0 0 12px rgba(255,215,0,0.2);
+  }
+
+  .sticker-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .sticker.owned .sticker-num { color: #3a8a4a; }
+  .sticker.foil-sticker .sticker-num { color: var(--gold2); }
+
+  .sticker-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .sticker.owned .sticker-name { color: #a0d4b0; }
+
+  .sticker-type {
+    font-size: 0.65rem;
+    color: var(--muted);
+    margin-top: 3px;
+    font-family: 'Barlow', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .foil-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #c9a84c, #ffd700, #c9a84c);
+    color: #000;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    margin-left: 4px;
+  }
+
+  /* Intro section */
+  .intro-section {
+    background: linear-gradient(135deg, #0d0d22 0%, #1a0d22 100%);
+    border: 1px solid #2a1a3a;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+  }
+
+  /* EXTRA STICKERS */
+  .extra-note {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 3px;
+    letter-spacing: 0.5px;
+  }
+
+  /* No results */
+  .no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid var(--card-border);
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-family: 'Barlow', sans-serif;
+    letter-spacing: 1px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold2); }
+
+  /* Tag for photo/emblem */
+  .tag-photo { background: #1a2a3a; color: #5090c0; border: 1px solid #1e3a5a; padding: 1px 5px; border-radius: 3px; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; display: inline-block; margin-top: 2px; }
+  .tag-emblem { background: #2a1a0a; color: var(--gold2); border: 1px solid #5a3a10; padding: 1px 5px; border-radius: 3px; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; display: inline-block; margin-top: 2px; }
+  .tag-extra { background: #1a002a; color: #b060e0; border: 1px solid #4a1070; padding: 1px 5px; border-radius: 3px; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; display: inline-block; margin-top: 2px; }
+  .tag-coca { background: #2a0a0a; color: var(--red); border: 1px solid #5a1010; padding: 1px 5px; border-radius: 3px; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; display: inline-block; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-stripe"></div>
+  <div class="header-inner">
+    <span class="trophy-emoji">🏆</span>
+    <h1>Álbum Panini<span>FIFA World Cup 2026™</span></h1>
+    <p class="header-sub">Rastreador Completo · 980 Estampas · 48 Selecciones</p>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-pill green">Tengo: <strong id="stat-owned">0</strong></div>
+    <div class="stat-pill red">Faltan: <strong id="stat-missing">980</strong></div>
+    <div class="stat-pill">Total: <strong>980</strong></div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+    <div class="progress-pct" id="progress-pct">0%</div>
+  </div>
+</div>
+
+<div class="controls">
+  <input type="text" class="search-box" id="search" placeholder="🔍 Buscar estampa o jugador..." oninput="filterStickers()">
+  <button class="filter-btn active" id="btn-all" onclick="setFilter('all')">Todas</button>
+  <button class="filter-btn" id="btn-missing" onclick="setFilter('missing')">Faltan</button>
+  <button class="filter-btn" id="btn-owned" onclick="setFilter('owned')">Tengo</button>
+  <button class="btn-reset" onclick="resetAll()">⟳ Reiniciar</button>
+</div>
+
+<main class="main" id="main-content"></main>
+
+<footer>
+  Álbum Panini FIFA World Cup 2026™ · Haz clic en cada estampa para marcarla como tuya · Los datos se guardan automáticamente
+</footer>
+
+<script>
+// ========== FULL STICKER DATA ==========
+const ALL_SECTIONS = [
+  {
+    id: 'FWC', name: 'FIFA World Cup 2026', flag: '🌍', color: '#FFD700',
+    stickers: [
+      { num: '00', name: 'Logo Panini', type: 'logo' },
+      { num: 'FWC-1', name: 'Emblema Oficial 1/2', type: 'emblema' },
+      { num: 'FWC-2', name: 'Emblema Oficial 2/2', type: 'emblema' },
+      { num: 'FWC-3', name: 'Mascota Oficial', type: 'mascota' },
+      { num: 'FWC-4', name: 'Eslogan Oficial', type: 'slogan' },
+      { num: 'FWC-5', name: 'Balón Oficial', type: 'balon' },
+      { num: 'FWC-6', name: 'Canadá (País Sede)', type: 'emblema' },
+      { num: 'FWC-7', name: 'México (País Sede)', type: 'emblema' },
+      { num: 'FWC-8', name: 'USA (País Sede)', type: 'emblema' },
+      { num: 'FWC-9', name: 'Foto del Equipo — Italia 1934', photo: true },
+      { num: 'FWC-10', name: 'Foto del Equipo — Uruguay 1950', photo: true },
+      { num: 'FWC-11', name: 'Foto del Equipo — Alemania Occ. 1954', photo: true },
+      { num: 'FWC-12', name: 'Foto del Equipo — Brasil 1962', photo: true },
+      { num: 'FWC-13', name: 'Foto del Equipo — Alemania Occ. 1974', photo: true },
+      { num: 'FWC-14', name: 'Foto del Equipo — Argentina 1986', photo: true },
+      { num: 'FWC-15', name: 'Foto del Equipo — Brasil 1994', photo: true },
+      { num: 'FWC-16', name: 'Foto del Equipo — Brasil 2002', photo: true },
+      { num: 'FWC-17', name: 'Foto del Equipo — Italia 2006', photo: true },
+      { num: 'FWC-18', name: 'Foto del Equipo — Alemania 2014', photo: true },
+      { num: 'FWC-19', name: 'Foto del Equipo — Argentina 2022', photo: true },
+    ]
+  },
+  {
+    id: 'ALG', name: 'Argelia', flag: '🇩🇿',
+    stickers: [
+      { num: 'ALG-1', name: 'Escudo', foil: true },
+      { num: 'ALG-2', name: 'Alexis Guendouz' },
+      { num: 'ALG-3', name: 'Ramy Bensebaini' },
+      { num: 'ALG-4', name: 'Youcef Atal' },
+      { num: 'ALG-5', name: 'Rayan Aït-Nouri' },
+      { num: 'ALG-6', name: 'Mohamed Amine Tougai' },
+      { num: 'ALG-7', name: 'Aïssa Mandi' },
+      { num: 'ALG-8', name: 'Ismael Bennacer' },
+      { num: 'ALG-9', name: 'Houssem Aquar' },
+      { num: 'ALG-10', name: 'Hicham Boudaoui' },
+      { num: 'ALG-11', name: 'Ramiz Zerrouki' },
+      { num: 'ALG-12', name: 'Nabil Bentalab' },
+      { num: 'ALG-13', name: 'Foto del Equipo', photo: true },
+      { num: 'ALG-14', name: 'Farés Chaibi' },
+      { num: 'ALG-15', name: 'Riyad Mahrez' },
+      { num: 'ALG-16', name: 'Said Benrhama' },
+      { num: 'ALG-17', name: 'Anis Hadj Moussa' },
+      { num: 'ALG-18', name: 'Amine Gouiri' },
+      { num: 'ALG-19', name: 'Baghdad Bounedjah' },
+      { num: 'ALG-20', name: 'Mohammed Amoura' },
+    ]
+  },
+  {
+    id: 'ARG', name: 'Argentina', flag: '🇦🇷',
+    stickers: [
+      { num: 'ARG-1', name: 'Escudo', foil: true },
+      { num: 'ARG-2', name: 'Emiliano Martínez' },
+      { num: 'ARG-3', name: 'Nahuel Molina' },
+      { num: 'ARG-4', name: 'Cristian Romero' },
+      { num: 'ARG-5', name: 'Nicolás Otamendi' },
+      { num: 'ARG-6', name: 'Nicolás Tagliafico' },
+      { num: 'ARG-7', name: 'Leonardo Balerdi' },
+      { num: 'ARG-8', name: 'Enzo Fernández' },
+      { num: 'ARG-9', name: 'Alexis Mac Allister' },
+      { num: 'ARG-10', name: 'Rodrigo De Paul' },
+      { num: 'ARG-11', name: 'Exequiel Palacios' },
+      { num: 'ARG-12', name: 'Leandro Paredes' },
+      { num: 'ARG-13', name: 'Foto del Equipo', photo: true },
+      { num: 'ARG-14', name: 'Nico Paz' },
+      { num: 'ARG-15', name: 'Franco Mastantuono' },
+      { num: 'ARG-16', name: 'Nico González' },
+      { num: 'ARG-17', name: '⭐ Lionel Messi' },
+      { num: 'ARG-18', name: 'Lautaro Martínez' },
+      { num: 'ARG-19', name: 'Julián Álvarez' },
+      { num: 'ARG-20', name: 'Giuliano Simeone' },
+    ]
+  },
+  {
+    id: 'AUS', name: 'Australia', flag: '🇦🇺',
+    stickers: [
+      { num: 'AUS-1', name: 'Escudo', foil: true },
+      { num: 'AUS-2', name: 'Mathew Ryan' },
+      { num: 'AUS-3', name: 'Joe Gauci' },
+      { num: 'AUS-4', name: 'Harry Souttar' },
+      { num: 'AUS-5', name: 'Alessandro Circati' },
+      { num: 'AUS-6', name: 'Jordan Bos' },
+      { num: 'AUS-7', name: 'Aziz Behich' },
+      { num: 'AUS-8', name: 'Cameron Burgess' },
+      { num: 'AUS-9', name: 'Lewis Miller' },
+      { num: 'AUS-10', name: 'Milos Degenek' },
+      { num: 'AUS-11', name: 'Jackson Irvine' },
+      { num: 'AUS-12', name: 'Riley McGree' },
+      { num: 'AUS-13', name: 'Foto del Equipo', photo: true },
+      { num: 'AUS-14', name: 'Aiden O\'Neill' },
+      { num: 'AUS-15', name: 'Connor Metcalfe' },
+      { num: 'AUS-16', name: 'Patrick Yazbek' },
+      { num: 'AUS-17', name: 'Craig Goodwin' },
+      { num: 'AUS-18', name: 'Kusini Vengi' },
+      { num: 'AUS-19', name: 'Nestory Irankunda' },
+      { num: 'AUS-20', name: 'Mohamed Touré' },
+    ]
+  },
+  {
+    id: 'AUT', name: 'Austria', flag: '🇦🇹',
+    stickers: [
+      { num: 'AUT-1', name: 'Escudo', foil: true },
+      { num: 'AUT-2', name: 'Alexander Schlager' },
+      { num: 'AUT-3', name: 'Patrick Pentz' },
+      { num: 'AUT-4', name: 'David Alaba' },
+      { num: 'AUT-5', name: 'Kevin Danso' },
+      { num: 'AUT-6', name: 'Philipp Lienhart' },
+      { num: 'AUT-7', name: 'Stefan Bosch' },
+      { num: 'AUT-8', name: 'Phillipp Mwene' },
+      { num: 'AUT-9', name: 'Alexander Prass' },
+      { num: 'AUT-10', name: 'Xavier Schlager' },
+      { num: 'AUT-11', name: 'Marcel Sabitzer' },
+      { num: 'AUT-12', name: 'Konrad Laimer' },
+      { num: 'AUT-13', name: 'Foto del Equipo', photo: true },
+      { num: 'AUT-14', name: 'Florian Grillitsch' },
+      { num: 'AUT-15', name: 'Nicolas Seiwald' },
+      { num: 'AUT-16', name: 'Romano Schmid' },
+      { num: 'AUT-17', name: 'Patrick Wimmer' },
+      { num: 'AUT-18', name: 'Christoph Baumgartner' },
+      { num: 'AUT-19', name: 'Michael Gregoritsch' },
+      { num: 'AUT-20', name: 'Marko Arnautović' },
+    ]
+  },
+  {
+    id: 'BEL', name: 'Bélgica', flag: '🇧🇪',
+    stickers: [
+      { num: 'BEL-1', name: 'Escudo', foil: true },
+      { num: 'BEL-2', name: 'Thibaut Courtois' },
+      { num: 'BEL-3', name: 'Arthur Theate' },
+      { num: 'BEL-4', name: 'Timothy Castagne' },
+      { num: 'BEL-5', name: 'Zeno Debast' },
+      { num: 'BEL-6', name: 'Brandon Mechele' },
+      { num: 'BEL-7', name: 'Maxim De Cuyper' },
+      { num: 'BEL-8', name: 'Thomas Meunier' },
+      { num: 'BEL-9', name: 'Youri Tielemans' },
+      { num: 'BEL-10', name: 'Amadou Onana' },
+      { num: 'BEL-11', name: 'Nicolas Raskin' },
+      { num: 'BEL-12', name: 'Alexis Saelemaekers' },
+      { num: 'BEL-13', name: 'Foto del Equipo', photo: true },
+      { num: 'BEL-14', name: 'Hans Vanaken' },
+      { num: 'BEL-15', name: 'Kevin De Bruyne' },
+      { num: 'BEL-16', name: 'Jérémy Doku' },
+      { num: 'BEL-17', name: 'Charles De Ketelaere' },
+      { num: 'BEL-18', name: 'Leandro Trossard' },
+      { num: 'BEL-19', name: 'Loïs Openda' },
+      { num: 'BEL-20', name: 'Romelu Lukaku' },
+    ]
+  },
+  {
+    id: 'BIH', name: 'Bosnia y Herzegovina', flag: '🇧🇦',
+    stickers: [
+      { num: 'BIH-1', name: 'Escudo', foil: true },
+      { num: 'BIH-2', name: 'Nikola Vasilj' },
+      { num: 'BIH-3', name: 'Amer Dedic' },
+      { num: 'BIH-4', name: 'Sead Kolasinac' },
+      { num: 'BIH-5', name: 'Tarik Muharemovic' },
+      { num: 'BIH-6', name: 'Nihad Mujakic' },
+      { num: 'BIH-7', name: 'Nikola Katic' },
+      { num: 'BIH-8', name: 'Amir Hadziahmetovic' },
+      { num: 'BIH-9', name: 'Benjamin Tahirovic' },
+      { num: 'BIH-10', name: 'Armin Gigovic' },
+      { num: 'BIH-11', name: 'Ivan Sunjic' },
+      { num: 'BIH-12', name: 'Ivan Basic' },
+      { num: 'BIH-13', name: 'Foto del Equipo', photo: true },
+      { num: 'BIH-14', name: 'Dzenis Burnic' },
+      { num: 'BIH-15', name: 'Esmir Bajraktarevic' },
+      { num: 'BIH-16', name: 'Amar Memic' },
+      { num: 'BIH-17', name: 'Ermedin Demirovic' },
+      { num: 'BIH-18', name: 'Edin Džeko' },
+      { num: 'BIH-19', name: 'Samed Bazdar' },
+      { num: 'BIH-20', name: 'Haris Tabakovic' },
+    ]
+  },
+  {
+    id: 'BRA', name: 'Brasil', flag: '🇧🇷',
+    stickers: [
+      { num: 'BRA-1', name: 'Escudo', foil: true },
+      { num: 'BRA-2', name: 'Alisson' },
+      { num: 'BRA-3', name: 'Bento' },
+      { num: 'BRA-4', name: 'Marquinhos' },
+      { num: 'BRA-5', name: 'Éder Militão' },
+      { num: 'BRA-6', name: 'Gabriel Magalhães' },
+      { num: 'BRA-7', name: 'Danilo' },
+      { num: 'BRA-8', name: 'Wesley' },
+      { num: 'BRA-9', name: 'Lucas Paquetá' },
+      { num: 'BRA-10', name: 'Casemiro' },
+      { num: 'BRA-11', name: 'Bruno Guimarães' },
+      { num: 'BRA-12', name: 'Luiz Henrique' },
+      { num: 'BRA-13', name: 'Foto del Equipo', photo: true },
+      { num: 'BRA-14', name: 'Vinicius Júnior' },
+      { num: 'BRA-15', name: 'Rodrygo' },
+      { num: 'BRA-16', name: 'João Pedro' },
+      { num: 'BRA-17', name: 'Matheus Cunha' },
+      { num: 'BRA-18', name: 'Gabriel Martinelli' },
+      { num: 'BRA-19', name: 'Raphinha' },
+      { num: 'BRA-20', name: 'Estévão' },
+    ]
+  },
+  {
+    id: 'CAN', name: 'Canadá', flag: '🇨🇦',
+    stickers: [
+      { num: 'CAN-1', name: 'Escudo', foil: true },
+      { num: 'CAN-2', name: 'Dayne St.Clair' },
+      { num: 'CAN-3', name: 'Alphonso Davies' },
+      { num: 'CAN-4', name: 'Alistair Johnston' },
+      { num: 'CAN-5', name: 'Samuel Adekugbe' },
+      { num: 'CAN-6', name: 'Riche Larvea' },
+      { num: 'CAN-7', name: 'Derek Cornelius' },
+      { num: 'CAN-8', name: 'Moïse Bombito' },
+      { num: 'CAN-9', name: 'Kamal Miller' },
+      { num: 'CAN-10', name: 'Stephen Eustáquio' },
+      { num: 'CAN-11', name: 'Ismaël Koné' },
+      { num: 'CAN-12', name: 'Jonathan Osorio' },
+      { num: 'CAN-13', name: 'Foto del Equipo', photo: true },
+      { num: 'CAN-14', name: 'Jacob Shaffelburg' },
+      { num: 'CAN-15', name: 'Mathieu Choinière' },
+      { num: 'CAN-16', name: 'Niko Sigur' },
+      { num: 'CAN-17', name: 'Tajon Buchanan' },
+      { num: 'CAN-18', name: 'Liam Millar' },
+      { num: 'CAN-19', name: 'Cyle Larin' },
+      { num: 'CAN-20', name: 'Jonathan David' },
+    ]
+  },
+  {
+    id: 'CIV', name: 'Costa de Marfil', flag: '🇨🇮',
+    stickers: [
+      { num: 'CIV-1', name: 'Escudo', foil: true },
+      { num: 'CIV-2', name: 'Yahia Fofana' },
+      { num: 'CIV-3', name: 'Ghislain Konan' },
+      { num: 'CIV-4', name: 'Wilfried Singo' },
+      { num: 'CIV-5', name: 'Odilon Kossounou' },
+      { num: 'CIV-6', name: 'Evan Ndicka' },
+      { num: 'CIV-7', name: 'Willy Boly' },
+      { num: 'CIV-8', name: 'Emmanuel Agbadou' },
+      { num: 'CIV-9', name: 'Ousmane Diomandé' },
+      { num: 'CIV-10', name: 'Franck Kessié' },
+      { num: 'CIV-11', name: 'Seko Fofana' },
+      { num: 'CIV-12', name: 'Ibrahim Sangaré' },
+      { num: 'CIV-13', name: 'Foto del Equipo', photo: true },
+      { num: 'CIV-14', name: 'Jean-Philippe Gbamin' },
+      { num: 'CIV-15', name: 'Amad Diallo' },
+      { num: 'CIV-16', name: 'Sébastien Haller' },
+      { num: 'CIV-17', name: 'Simon Adringa' },
+      { num: 'CIV-18', name: 'Yan Diomandé' },
+      { num: 'CIV-19', name: 'Evann Guessand' },
+      { num: 'CIV-20', name: 'Oumar Diakite' },
+    ]
+  },
+  {
+    id: 'COD', name: 'Congo DR', flag: '🇨🇩',
+    stickers: [
+      { num: 'COD-1', name: 'Escudo', foil: true },
+      { num: 'COD-2', name: 'Lionel Mpasi' },
+      { num: 'COD-3', name: 'Aaron Wan-Bissaka' },
+      { num: 'COD-4', name: 'Axel Tuanzebe' },
+      { num: 'COD-5', name: 'Arthur Masuaku' },
+      { num: 'COD-6', name: 'Chancel Mbemba' },
+      { num: 'COD-7', name: 'Joris Kayembe' },
+      { num: 'COD-8', name: 'Charles Pickel' },
+      { num: 'COD-9', name: 'Ngal\'ayel Mukau' },
+      { num: 'COD-10', name: 'Edo Kayembe' },
+      { num: 'COD-11', name: 'Samuel Moutoussamy' },
+      { num: 'COD-12', name: 'Noah Sadiki' },
+      { num: 'COD-13', name: 'Foto del Equipo', photo: true },
+      { num: 'COD-14', name: 'Théo Bongonda' },
+      { num: 'COD-15', name: 'Meschak Elia' },
+      { num: 'COD-16', name: 'Yoane Wissa' },
+      { num: 'COD-17', name: 'Brian Cipenga' },
+      { num: 'COD-18', name: 'Fiston Mayele' },
+      { num: 'COD-19', name: 'Cédric Bakambu' },
+      { num: 'COD-20', name: 'Nathanaël Mbuku' },
+    ]
+  },
+  {
+    id: 'COL', name: 'Colombia', flag: '🇨🇴',
+    stickers: [
+      { num: 'COL-1', name: 'Escudo', foil: true },
+      { num: 'COL-2', name: 'Camilo Vargas' },
+      { num: 'COL-3', name: 'David Ospina' },
+      { num: 'COL-4', name: 'Dávinson Sánchez' },
+      { num: 'COL-5', name: 'Yerry Mina' },
+      { num: 'COL-6', name: 'Daniel Muñoz' },
+      { num: 'COL-7', name: 'Johan Mojica' },
+      { num: 'COL-8', name: 'Jhon Lucumí' },
+      { num: 'COL-9', name: 'Santiago Arias' },
+      { num: 'COL-10', name: 'Jefferson Lerma' },
+      { num: 'COL-11', name: 'Kevin Castaño' },
+      { num: 'COL-12', name: 'Richard Ríos' },
+      { num: 'COL-13', name: 'Foto del Equipo', photo: true },
+      { num: 'COL-14', name: 'James Rodríguez' },
+      { num: 'COL-15', name: 'Juan Fernando Quintero' },
+      { num: 'COL-16', name: 'Jorge Carrascal' },
+      { num: 'COL-17', name: 'Jhon Arias' },
+      { num: 'COL-18', name: 'Jhon Córdova' },
+      { num: 'COL-19', name: 'Luis Suárez' },
+      { num: 'COL-20', name: 'Luis Díaz' },
+    ]
+  },
+  {
+    id: 'CPV', name: 'Cabo Verde', flag: '🇨🇻',
+    stickers: [
+      { num: 'CPV-1', name: 'Escudo', foil: true },
+      { num: 'CPV-2', name: 'Vozinha' },
+      { num: 'CPV-3', name: 'Logan Costa' },
+      { num: 'CPV-4', name: 'Pico' },
+      { num: 'CPV-5', name: 'Diney' },
+      { num: 'CPV-6', name: 'Steven Moreira' },
+      { num: 'CPV-7', name: 'Wagner Pina' },
+      { num: 'CPV-8', name: 'Joao Paulo' },
+      { num: 'CPV-9', name: 'Yannick Semedo' },
+      { num: 'CPV-10', name: 'Kevin Pina' },
+      { num: 'CPV-11', name: 'Patrick Andrade' },
+      { num: 'CPV-12', name: 'Jamiro Monteiro' },
+      { num: 'CPV-13', name: 'Foto del Equipo', photo: true },
+      { num: 'CPV-14', name: 'Deroy Duarte' },
+      { num: 'CPV-15', name: 'Garry Rodrigues' },
+      { num: 'CPV-16', name: 'Jovane Cabral' },
+      { num: 'CPV-17', name: 'Ryan Mendes' },
+      { num: 'CPV-18', name: 'Dailon Livramento' },
+      { num: 'CPV-19', name: 'Willy Semedo' },
+      { num: 'CPV-20', name: 'Bebé' },
+    ]
+  },
+  {
+    id: 'CRO', name: 'Croacia', flag: '🇭🇷',
+    stickers: [
+      { num: 'CRO-1', name: 'Escudo', foil: true },
+      { num: 'CRO-2', name: 'Dominik Livaković' },
+      { num: 'CRO-3', name: 'Duje Caleta-Car' },
+      { num: 'CRO-4', name: 'Joško Gvardiol' },
+      { num: 'CRO-5', name: 'Josip Stanišić' },
+      { num: 'CRO-6', name: 'Luka Vušković' },
+      { num: 'CRO-7', name: 'Josip Šutalo' },
+      { num: 'CRO-8', name: 'Kristijan Jakić' },
+      { num: 'CRO-9', name: 'Luka Modrić' },
+      { num: 'CRO-10', name: 'Mateo Kovačić' },
+      { num: 'CRO-11', name: 'Martin Baturina' },
+      { num: 'CRO-12', name: 'Lovro Majer' },
+      { num: 'CRO-13', name: 'Foto del Equipo', photo: true },
+      { num: 'CRO-14', name: 'Mario Pašalić' },
+      { num: 'CRO-15', name: 'Petar Sučić' },
+      { num: 'CRO-16', name: 'Ivan Perišić' },
+      { num: 'CRO-17', name: 'Marco Pašalić' },
+      { num: 'CRO-18', name: 'Ante Budimir' },
+      { num: 'CRO-19', name: 'Andrej Kramarić' },
+      { num: 'CRO-20', name: 'Franjo Ivanović' },
+    ]
+  },
+  {
+    id: 'CUW', name: 'Curazao', flag: '🇨🇼',
+    stickers: [
+      { num: 'CUW-1', name: 'Escudo', foil: true },
+      { num: 'CUW-2', name: 'Eloy Room' },
+      { num: 'CUW-3', name: 'Armando Obispo' },
+      { num: 'CUW-4', name: 'Sherel Floranus' },
+      { num: 'CUW-5', name: 'Jurien Gaari' },
+      { num: 'CUW-6', name: 'Joshua Brenet' },
+      { num: 'CUW-7', name: 'Roshon Van Eijma' },
+      { num: 'CUW-8', name: 'Shurandy Sambo' },
+      { num: 'CUW-9', name: 'Livano Comenencia' },
+      { num: 'CUW-10', name: 'Godfried Roemeratoe' },
+      { num: 'CUW-11', name: 'Juninho Bacuna' },
+      { num: 'CUW-12', name: 'Leandro Bacuna' },
+      { num: 'CUW-13', name: 'Foto del Equipo', photo: true },
+      { num: 'CUW-14', name: 'Tahith Chong' },
+      { num: 'CUW-15', name: 'Kenji Gorre' },
+      { num: 'CUW-16', name: 'Jearl Margaritha' },
+      { num: 'CUW-17', name: 'Jurgen Locadia' },
+      { num: 'CUW-18', name: 'Jeremy Antonisse' },
+      { num: 'CUW-19', name: 'Gervane Kastaneer' },
+      { num: 'CUW-20', name: 'Sontje Hansen' },
+    ]
+  },
+  {
+    id: 'CZE', name: 'Chequia', flag: '🇨🇿',
+    stickers: [
+      { num: 'CZE-1', name: 'Escudo', foil: true },
+      { num: 'CZE-2', name: 'Matěj Kovář' },
+      { num: 'CZE-3', name: 'Jindřich Staněk' },
+      { num: 'CZE-4', name: 'Ladislav Krejčí' },
+      { num: 'CZE-5', name: 'Vladimír Coufal' },
+      { num: 'CZE-6', name: 'Jaroslav Zelený' },
+      { num: 'CZE-7', name: 'Tomáš Holeš' },
+      { num: 'CZE-8', name: 'David Zima' },
+      { num: 'CZE-9', name: 'Michal Sadílek' },
+      { num: 'CZE-10', name: 'Lukáš Provod' },
+      { num: 'CZE-11', name: 'Lukáš Červ' },
+      { num: 'CZE-12', name: 'Tomáš Souček' },
+      { num: 'CZE-13', name: 'Foto del Equipo', photo: true },
+      { num: 'CZE-14', name: 'Pavel Šulc' },
+      { num: 'CZE-15', name: 'Matěj Vydra' },
+      { num: 'CZE-16', name: 'Vasil Kušej' },
+      { num: 'CZE-17', name: 'Tomáš Chorý' },
+      { num: 'CZE-18', name: 'Václav Černý' },
+      { num: 'CZE-19', name: 'Adam Hložek' },
+      { num: 'CZE-20', name: 'Patrik Schick' },
+    ]
+  },
+  {
+    id: 'ECU', name: 'Ecuador', flag: '🇪🇨',
+    stickers: [
+      { num: 'ECU-1', name: 'Escudo', foil: true },
+      { num: 'ECU-2', name: 'Hernán Galíndez' },
+      { num: 'ECU-3', name: 'Gonzalo Valle' },
+      { num: 'ECU-4', name: 'Piero Hincapié' },
+      { num: 'ECU-5', name: 'Pervis Estupiñán' },
+      { num: 'ECU-6', name: 'Willian Pacho' },
+      { num: 'ECU-7', name: 'Ángelo Preciado' },
+      { num: 'ECU-8', name: 'Joel Ordóñez' },
+      { num: 'ECU-9', name: 'Moisés Caicedo' },
+      { num: 'ECU-10', name: 'Alan Franco' },
+      { num: 'ECU-11', name: 'Kendry Páez' },
+      { num: 'ECU-12', name: 'Pedro Vite' },
+      { num: 'ECU-13', name: 'Foto del Equipo', photo: true },
+      { num: 'ECU-14', name: 'John Veboah' },
+      { num: 'ECU-15', name: 'Leonardo Campana' },
+      { num: 'ECU-16', name: 'Gonzalo Plata' },
+      { num: 'ECU-17', name: 'Nilson Angulo' },
+      { num: 'ECU-18', name: 'Alan Minda' },
+      { num: 'ECU-19', name: 'Kevin Rodríguez' },
+      { num: 'ECU-20', name: 'Enner Valencia' },
+    ]
+  },
+  {
+    id: 'EGY', name: 'Egipto', flag: '🇪🇬',
+    stickers: [
+      { num: 'EGY-1', name: 'Escudo', foil: true },
+      { num: 'EGY-2', name: 'Mohamed El-Shenawy' },
+      { num: 'EGY-3', name: 'Mohamed Hany' },
+      { num: 'EGY-4', name: 'Mohamed Hamdy' },
+      { num: 'EGY-5', name: 'Yasser Ibrahim' },
+      { num: 'EGY-6', name: 'Khaled Sobhi' },
+      { num: 'EGY-7', name: 'Ramy Rabia' },
+      { num: 'EGY-8', name: 'Hossam Abdelmaguid' },
+      { num: 'EGY-9', name: 'Ahmed Fatouh' },
+      { num: 'EGY-10', name: 'Marwan Attia' },
+      { num: 'EGY-11', name: 'Zizo' },
+      { num: 'EGY-12', name: 'Hamdy Fathy' },
+      { num: 'EGY-13', name: 'Foto del Equipo', photo: true },
+      { num: 'EGY-14', name: 'Mohamed Lasheen' },
+      { num: 'EGY-15', name: 'Emam Ashour' },
+      { num: 'EGY-16', name: 'Osama Faisal' },
+      { num: 'EGY-17', name: '⭐ Mohamed Salah' },
+      { num: 'EGY-18', name: 'Mostafa Mohamed' },
+      { num: 'EGY-19', name: 'Trezeguet' },
+      { num: 'EGY-20', name: 'Omar Marmoush' },
+    ]
+  },
+  {
+    id: 'ENG', name: 'Inglaterra', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
+    stickers: [
+      { num: 'ENG-1', name: 'Escudo', foil: true },
+      { num: 'ENG-2', name: 'Jordan Pickford' },
+      { num: 'ENG-3', name: 'John Stones' },
+      { num: 'ENG-4', name: 'Marc Guéhi' },
+      { num: 'ENG-5', name: 'Ezri Konsa' },
+      { num: 'ENG-6', name: 'Trent Alexander-Arnold' },
+      { num: 'ENG-7', name: 'Reece James' },
+      { num: 'ENG-8', name: 'Dan Burn' },
+      { num: 'ENG-9', name: 'Jordan Henderson' },
+      { num: 'ENG-10', name: 'Declan Rice' },
+      { num: 'ENG-11', name: 'Jude Bellingham' },
+      { num: 'ENG-12', name: 'Cole Palmer' },
+      { num: 'ENG-13', name: 'Foto del Equipo', photo: true },
+      { num: 'ENG-14', name: 'Morgan Rogers' },
+      { num: 'ENG-15', name: 'Anthony Gordon' },
+      { num: 'ENG-16', name: 'Phil Foden' },
+      { num: 'ENG-17', name: 'Bukayo Saka' },
+      { num: 'ENG-18', name: 'Harry Kane' },
+      { num: 'ENG-19', name: 'Marcus Rashford' },
+      { num: 'ENG-20', name: 'Ollie Watkins' },
+    ]
+  },
+  {
+    id: 'ESP', name: 'España', flag: '🇪🇸',
+    stickers: [
+      { num: 'ESP-1', name: 'Escudo', foil: true },
+      { num: 'ESP-2', name: 'Unai Simón' },
+      { num: 'ESP-3', name: 'Robin Le Normand' },
+      { num: 'ESP-4', name: 'Aymeric Laporte' },
+      { num: 'ESP-5', name: 'Dean Huijsen' },
+      { num: 'ESP-6', name: 'Pedro Porro' },
+      { num: 'ESP-7', name: 'Dani Carvajal' },
+      { num: 'ESP-8', name: 'Marc Cucurella' },
+      { num: 'ESP-9', name: 'Martín Zubimendi' },
+      { num: 'ESP-10', name: 'Rodri' },
+      { num: 'ESP-11', name: 'Pedri' },
+      { num: 'ESP-12', name: 'Fabián Ruiz' },
+      { num: 'ESP-13', name: 'Foto del Equipo', photo: true },
+      { num: 'ESP-14', name: 'Mikel Merino' },
+      { num: 'ESP-15', name: '⭐ Lamine Yamal' },
+      { num: 'ESP-16', name: 'Dani Olmo' },
+      { num: 'ESP-17', name: 'Nico Williams' },
+      { num: 'ESP-18', name: 'Ferran Torres' },
+      { num: 'ESP-19', name: 'Álvaro Morata' },
+      { num: 'ESP-20', name: 'Mikel Oyarzabal' },
+    ]
+  },
+  {
+    id: 'FRA', name: 'Francia', flag: '🇫🇷',
+    stickers: [
+      { num: 'FRA-1', name: 'Escudo', foil: true },
+      { num: 'FRA-2', name: 'Mike Maignan' },
+      { num: 'FRA-3', name: 'Theo Hernández' },
+      { num: 'FRA-4', name: 'William Saliba' },
+      { num: 'FRA-5', name: 'Jules Koundé' },
+      { num: 'FRA-6', name: 'Ibrahima Konaté' },
+      { num: 'FRA-7', name: 'Dayot Upamecano' },
+      { num: 'FRA-8', name: 'Lucas Digne' },
+      { num: 'FRA-9', name: 'Aurélien Tchouaméni' },
+      { num: 'FRA-10', name: 'Eduardo Camavinga' },
+      { num: 'FRA-11', name: 'Manu Koné' },
+      { num: 'FRA-12', name: 'Adrien Rabiot' },
+      { num: 'FRA-13', name: 'Foto del Equipo', photo: true },
+      { num: 'FRA-14', name: 'Michael Olise' },
+      { num: 'FRA-15', name: 'Ousmane Dembélé' },
+      { num: 'FRA-16', name: 'Bradley Barcola' },
+      { num: 'FRA-17', name: 'Désiré Doué' },
+      { num: 'FRA-18', name: 'Kingsley Coman' },
+      { num: 'FRA-19', name: 'Hugo Ekitike' },
+      { num: 'FRA-20', name: '⭐ Kylian Mbappé' },
+    ]
+  },
+  {
+    id: 'GER', name: 'Alemania', flag: '🇩🇪',
+    stickers: [
+      { num: 'GER-1', name: 'Escudo', foil: true },
+      { num: 'GER-2', name: 'Marc-André ter Stegen' },
+      { num: 'GER-3', name: 'Jonathan Tah' },
+      { num: 'GER-4', name: 'David Raum' },
+      { num: 'GER-5', name: 'Nico Schlotterbeck' },
+      { num: 'GER-6', name: 'Antonio Rüdiger' },
+      { num: 'GER-7', name: 'Waldemar Anton' },
+      { num: 'GER-8', name: 'Ridle Baku' },
+      { num: 'GER-9', name: 'Maximilian Mittelstadt' },
+      { num: 'GER-10', name: 'Joshua Kimmich' },
+      { num: 'GER-11', name: 'Florian Wirtz' },
+      { num: 'GER-12', name: 'Felix Nmecha' },
+      { num: 'GER-13', name: 'Foto del Equipo', photo: true },
+      { num: 'GER-14', name: 'Leon Goretzka' },
+      { num: 'GER-15', name: 'Jamal Musiala' },
+      { num: 'GER-16', name: 'Serge Gnabry' },
+      { num: 'GER-17', name: 'Kai Havertz' },
+      { num: 'GER-18', name: 'Leroy Sané' },
+      { num: 'GER-19', name: 'Karim Adeyemi' },
+      { num: 'GER-20', name: 'Nick Woltemade' },
+    ]
+  },
+  {
+    id: 'GHA', name: 'Ghana', flag: '🇬🇭',
+    stickers: [
+      { num: 'GHA-1', name: 'Escudo', foil: true },
+      { num: 'GHA-2', name: 'Lawrence Ati-Zigi' },
+      { num: 'GHA-3', name: 'Tariq Lamptey' },
+      { num: 'GHA-4', name: 'Mohammed Salisu' },
+      { num: 'GHA-5', name: 'Alidu Seidu' },
+      { num: 'GHA-6', name: 'Alexander Djiku' },
+      { num: 'GHA-7', name: 'Gideon Mensah' },
+      { num: 'GHA-8', name: 'Caleb Yirenkyi' },
+      { num: 'GHA-9', name: 'Abdul Issahaku Fatawu' },
+      { num: 'GHA-10', name: 'Thomas Partey' },
+      { num: 'GHA-11', name: 'Salis Abdul Samed' },
+      { num: 'GHA-12', name: 'Kamaldeen Sulemana' },
+      { num: 'GHA-13', name: 'Foto del Equipo', photo: true },
+      { num: 'GHA-14', name: 'Mohammed Kudus' },
+      { num: 'GHA-15', name: 'Inaki Williams' },
+      { num: 'GHA-16', name: 'Jordan Ayew' },
+      { num: 'GHA-17', name: 'Andrew Ayew' },
+      { num: 'GHA-18', name: 'Joseph Paintsil' },
+      { num: 'GHA-19', name: 'Osman Bukari' },
+      { num: 'GHA-20', name: 'Antoine Semenyo' },
+    ]
+  },
+  {
+    id: 'HAI', name: 'Haití', flag: '🇭🇹',
+    stickers: [
+      { num: 'HAI-1', name: 'Escudo', foil: true },
+      { num: 'HAI-2', name: 'Johny Placide' },
+      { num: 'HAI-3', name: 'Carlens Arcus' },
+      { num: 'HAI-4', name: 'Martin Expérience' },
+      { num: 'HAI-5', name: 'Jean-Kevin Duverne' },
+      { num: 'HAI-6', name: 'Ricardo Adé' },
+      { num: 'HAI-7', name: 'Duke Lacroix' },
+      { num: 'HAI-8', name: 'Garven Metusala' },
+      { num: 'HAI-9', name: 'Hannes Delcroix' },
+      { num: 'HAI-10', name: 'Leverton Pierre' },
+      { num: 'HAI-11', name: 'Danley Jean Jacques' },
+      { num: 'HAI-12', name: 'Jean-Ricner Bellegarde' },
+      { num: 'HAI-13', name: 'Foto del Equipo', photo: true },
+      { num: 'HAI-14', name: 'Christopher Attys' },
+      { num: 'HAI-15', name: 'Derrick Etienne Jr.' },
+      { num: 'HAI-16', name: 'Josue Casimir' },
+      { num: 'HAI-17', name: 'Ruben Providence' },
+      { num: 'HAI-18', name: 'Duckens Nazon' },
+      { num: 'HAI-19', name: 'Louicius Deedson' },
+      { num: 'HAI-20', name: 'Frantzdy Pierrot' },
+    ]
+  },
+  {
+    id: 'IRN', name: 'Irán', flag: '🇮🇷',
+    stickers: [
+      { num: 'IRN-1', name: 'Escudo', foil: true },
+      { num: 'IRN-2', name: 'Alireza Beiranvand' },
+      { num: 'IRN-3', name: 'Morteza Pouraliganji' },
+      { num: 'IRN-4', name: 'Ehsan Hajsafi' },
+      { num: 'IRN-5', name: 'Milad Mohammadi' },
+      { num: 'IRN-6', name: 'Shojae Khalilzadeh' },
+      { num: 'IRN-7', name: 'Ramin Rezaeian' },
+      { num: 'IRN-8', name: 'Hossein Kanaani' },
+      { num: 'IRN-9', name: 'Sadegh Moharrami' },
+      { num: 'IRN-10', name: 'Saleh Hardani' },
+      { num: 'IRN-11', name: 'Saeed Ezatolahi' },
+      { num: 'IRN-12', name: 'Saman Ghoddos' },
+      { num: 'IRN-13', name: 'Foto del Equipo', photo: true },
+      { num: 'IRN-14', name: 'Omid Noorafkan' },
+      { num: 'IRN-15', name: 'Roozbeh Cheshmi' },
+      { num: 'IRN-16', name: 'Mohammad Mohebi' },
+      { num: 'IRN-17', name: 'Sardar Azmoun' },
+      { num: 'IRN-18', name: 'Mehdi Taremi' },
+      { num: 'IRN-19', name: 'Alireza Jahanbakhsh' },
+      { num: 'IRN-20', name: 'Ali Gholizadeh' },
+    ]
+  },
+  {
+    id: 'IRQ', name: 'Iraq', flag: '🇮🇶',
+    stickers: [
+      { num: 'IRQ-1', name: 'Escudo', foil: true },
+      { num: 'IRQ-2', name: 'Jalal Hassan' },
+      { num: 'IRQ-3', name: 'Rebin Sulaka' },
+      { num: 'IRQ-4', name: 'Hussein Ali' },
+      { num: 'IRQ-5', name: 'Akam Hashem' },
+      { num: 'IRQ-6', name: 'Merchas Doski' },
+      { num: 'IRQ-7', name: 'Zaid Tahseen' },
+      { num: 'IRQ-8', name: 'Manaf Younis' },
+      { num: 'IRQ-9', name: 'Zidane Iqbal' },
+      { num: 'IRQ-10', name: 'Amir Al-Ammari' },
+      { num: 'IRQ-11', name: 'Ibrahim Bavesh' },
+      { num: 'IRQ-12', name: 'Ali Jasim' },
+      { num: 'IRQ-13', name: 'Foto del Equipo', photo: true },
+      { num: 'IRQ-14', name: 'Youssef Amyn' },
+      { num: 'IRQ-15', name: 'Aimar Sher' },
+      { num: 'IRQ-16', name: 'Marko Farji' },
+      { num: 'IRQ-17', name: 'Osama Rashid' },
+      { num: 'IRQ-18', name: 'Ali Al-Hamadi' },
+      { num: 'IRQ-19', name: 'Aymen Hussein' },
+      { num: 'IRQ-20', name: 'Mohanad Ali' },
+    ]
+  },
+  {
+    id: 'JOR', name: 'Jordania', flag: '🇯🇴',
+    stickers: [
+      { num: 'JOR-1', name: 'Escudo', foil: true },
+      { num: 'JOR-2', name: 'Yazeed Abulaila' },
+      { num: 'JOR-3', name: 'Ihsan Haddad' },
+      { num: 'JOR-4', name: 'Mohammad Abu Hashish' },
+      { num: 'JOR-5', name: 'Yazan Al-Arab' },
+      { num: 'JOR-6', name: 'Abdallah Nasib' },
+      { num: 'JOR-7', name: 'Saleem Obaid' },
+      { num: 'JOR-8', name: 'Mohammad Abualnadi' },
+      { num: 'JOR-9', name: 'Ibrahim Saadeh' },
+      { num: 'JOR-10', name: 'Nizar Al-Rashdan' },
+      { num: 'JOR-11', name: 'Noor Al-Rawabdeh' },
+      { num: 'JOR-12', name: 'Mohannad Abu Taha' },
+      { num: 'JOR-13', name: 'Foto del Equipo', photo: true },
+      { num: 'JOR-14', name: 'Amer Jamous' },
+      { num: 'JOR-15', name: 'Mousa Al-Taamari' },
+      { num: 'JOR-16', name: 'Yazan Al-Naimat' },
+      { num: 'JOR-17', name: 'Mahmoud Al-Mardi' },
+      { num: 'JOR-18', name: 'Ali Olwan' },
+      { num: 'JOR-19', name: 'Mohammad Abu Zrayq' },
+      { num: 'JOR-20', name: 'Ibrahim Sabra' },
+    ]
+  },
+  {
+    id: 'JPN', name: 'Japón', flag: '🇯🇵',
+    stickers: [
+      { num: 'JPN-1', name: 'Escudo', foil: true },
+      { num: 'JPN-2', name: 'Zion Suzuki' },
+      { num: 'JPN-3', name: 'Henry Heroki Mochizuki' },
+      { num: 'JPN-4', name: 'Ayumu Seko' },
+      { num: 'JPN-5', name: 'Junnosuke Suzuki' },
+      { num: 'JPN-6', name: 'Shogo Taniguchi' },
+      { num: 'JPN-7', name: 'Tsuyoshi Watanabe' },
+      { num: 'JPN-8', name: 'Kaishu Sano' },
+      { num: 'JPN-9', name: 'Yuki Soma' },
+      { num: 'JPN-10', name: 'Ao Tanaka' },
+      { num: 'JPN-11', name: 'Daichi Kamada' },
+      { num: 'JPN-12', name: 'Takefusa Kubo' },
+      { num: 'JPN-13', name: 'Foto del Equipo', photo: true },
+      { num: 'JPN-14', name: 'Ritsu Doan' },
+      { num: 'JPN-15', name: 'Keito Nakamura' },
+      { num: 'JPN-16', name: 'Takumi Minamino' },
+      { num: 'JPN-17', name: 'Shuto Machino' },
+      { num: 'JPN-18', name: 'Junya Ito' },
+      { num: 'JPN-19', name: 'Koki Ogawa' },
+      { num: 'JPN-20', name: 'Ayase Ueda' },
+    ]
+  },
+  {
+    id: 'KOR', name: 'Corea del Sur', flag: '🇰🇷',
+    stickers: [
+      { num: 'KOR-1', name: 'Escudo', foil: true },
+      { num: 'KOR-2', name: 'Hyeon-woo Jo' },
+      { num: 'KOR-3', name: 'Seung-Gyu Kim' },
+      { num: 'KOR-4', name: 'Min-jae Kim' },
+      { num: 'KOR-5', name: 'Yu-min Cho' },
+      { num: 'KOR-6', name: 'Young-woo Seol' },
+      { num: 'KOR-7', name: 'Han-beom Lee' },
+      { num: 'KOR-8', name: 'Tae-seok Lee' },
+      { num: 'KOR-9', name: 'Myung-jae Lee' },
+      { num: 'KOR-10', name: 'Jae-sung Lee' },
+      { num: 'KOR-11', name: 'In-beom Hwang' },
+      { num: 'KOR-12', name: 'Kang-in Lee' },
+      { num: 'KOR-13', name: 'Foto del Equipo', photo: true },
+      { num: 'KOR-14', name: 'Seung-ho Paik' },
+      { num: 'KOR-15', name: 'Jens Castrop' },
+      { num: 'KOR-16', name: 'Dong-yeong Lee' },
+      { num: 'KOR-17', name: 'Gue-sung Cho' },
+      { num: 'KOR-18', name: '⭐ Heung-min Son' },
+      { num: 'KOR-19', name: 'Hee-chan Hwang' },
+      { num: 'KOR-20', name: 'Hyeon-Gyu Oh' },
+    ]
+  },
+  {
+    id: 'KSA', name: 'Arabia Saudita', flag: '🇸🇦',
+    stickers: [
+      { num: 'KSA-1', name: 'Escudo', foil: true },
+      { num: 'KSA-2', name: 'Nawaf Alaqidi' },
+      { num: 'KSA-3', name: 'Abdulrahman Al-Sanbi' },
+      { num: 'KSA-4', name: 'Saud Abdulhamid' },
+      { num: 'KSA-5', name: 'Nawaf Bouwashl' },
+      { num: 'KSA-6', name: 'Jihad Thakri' },
+      { num: 'KSA-7', name: 'Moteb Al-Harbi' },
+      { num: 'KSA-8', name: 'Hassan Altambakti' },
+      { num: 'KSA-9', name: 'Musab Aljuwayr' },
+      { num: 'KSA-10', name: 'Ziyad Aljohani' },
+      { num: 'KSA-11', name: 'Abdullah Alkhaibari' },
+      { num: 'KSA-12', name: 'Nasser Aldawsari' },
+      { num: 'KSA-13', name: 'Foto del Equipo', photo: true },
+      { num: 'KSA-14', name: 'Saleh Abu Alshamat' },
+      { num: 'KSA-15', name: 'Marwan Alsahafi' },
+      { num: 'KSA-16', name: 'Salem Aldawsari' },
+      { num: 'KSA-17', name: 'Abdulrahman Al-Aboud' },
+      { num: 'KSA-18', name: 'Feras Akbrikan' },
+      { num: 'KSA-19', name: 'Saleh Alshehri' },
+      { num: 'KSA-20', name: 'Abdullah Al-Hamdan' },
+    ]
+  },
+  {
+    id: 'MAR', name: 'Marruecos', flag: '🇲🇦',
+    stickers: [
+      { num: 'MAR-1', name: 'Escudo', foil: true },
+      { num: 'MAR-2', name: 'Yassine Bounou' },
+      { num: 'MAR-3', name: 'Munir El Kajoui' },
+      { num: 'MAR-4', name: 'Achraf Hakimi' },
+      { num: 'MAR-5', name: 'Noussair Mazraoui' },
+      { num: 'MAR-6', name: 'Nayef Aguerd' },
+      { num: 'MAR-7', name: 'Romain Saïss' },
+      { num: 'MAR-8', name: 'Jawad El Yamiq' },
+      { num: 'MAR-9', name: 'Adam Masina' },
+      { num: 'MAR-10', name: 'Sofyan Amrabat' },
+      { num: 'MAR-11', name: 'Azzedine Ounahi' },
+      { num: 'MAR-12', name: 'Eliesse Ben Seghir' },
+      { num: 'MAR-13', name: 'Foto del Equipo', photo: true },
+      { num: 'MAR-14', name: 'Bilal El Khannouss' },
+      { num: 'MAR-15', name: 'Ismael Saibari' },
+      { num: 'MAR-16', name: 'Youssef En-Nesyri' },
+      { num: 'MAR-17', name: 'Abde Ezzalzouli' },
+      { num: 'MAR-18', name: 'Soufiane Rahimi' },
+      { num: 'MAR-19', name: 'Brahim Diaz' },
+      { num: 'MAR-20', name: 'Ayoub El Kaabi' },
+    ]
+  },
+  {
+    id: 'MEX', name: 'México', flag: '🇲🇽',
+    stickers: [
+      { num: 'MEX-1', name: 'Escudo', foil: true },
+      { num: 'MEX-2', name: 'Luis Malagón' },
+      { num: 'MEX-3', name: 'Johan Vasquez' },
+      { num: 'MEX-4', name: 'Jorge Sánchez' },
+      { num: 'MEX-5', name: 'Cesar Montes' },
+      { num: 'MEX-6', name: 'Jesus Gallardo' },
+      { num: 'MEX-7', name: 'Israel Reyes' },
+      { num: 'MEX-8', name: 'Diego Lainez' },
+      { num: 'MEX-9', name: 'Carlos Rodriguez' },
+      { num: 'MEX-10', name: 'Edson Alvarez' },
+      { num: 'MEX-11', name: 'Orbelin Pineda' },
+      { num: 'MEX-12', name: 'Marcel Ruiz' },
+      { num: 'MEX-13', name: 'Foto del Equipo', photo: true },
+      { num: 'MEX-14', name: 'Érick Sánchez' },
+      { num: 'MEX-15', name: 'Hirving Lozano' },
+      { num: 'MEX-16', name: 'Santiago Giménez' },
+      { num: 'MEX-17', name: 'Raúl Jiménez' },
+      { num: 'MEX-18', name: 'Alexis Vega' },
+      { num: 'MEX-19', name: 'Roberto Alvarado' },
+      { num: 'MEX-20', name: 'Cesar Huerta' },
+    ]
+  },
+  {
+    id: 'NED', name: 'Países Bajos', flag: '🇳🇱',
+    stickers: [
+      { num: 'NED-1', name: 'Escudo', foil: true },
+      { num: 'NED-2', name: 'Bart Verbruggen' },
+      { num: 'NED-3', name: 'Virgil van Dijk' },
+      { num: 'NED-4', name: 'Micky van de Ven' },
+      { num: 'NED-5', name: 'Jurien Timber' },
+      { num: 'NED-6', name: 'Denzel Dumfries' },
+      { num: 'NED-7', name: 'Nathan Aké' },
+      { num: 'NED-8', name: 'Jereme Frimpong' },
+      { num: 'NED-9', name: 'Jan Paul van Hecke' },
+      { num: 'NED-10', name: 'Tijjani Reijnders' },
+      { num: 'NED-11', name: 'Ryan Gravenberch' },
+      { num: 'NED-12', name: 'Teun Koopmeiners' },
+      { num: 'NED-13', name: 'Foto del Equipo', photo: true },
+      { num: 'NED-14', name: 'Frenkie de Jong' },
+      { num: 'NED-15', name: 'Xavi Simons' },
+      { num: 'NED-16', name: 'Justin Kluivert' },
+      { num: 'NED-17', name: 'Memphis Depay' },
+      { num: 'NED-18', name: 'Donyell Malen' },
+      { num: 'NED-19', name: 'Wout Weghorst' },
+      { num: 'NED-20', name: 'Cody Gakpo' },
+    ]
+  },
+  {
+    id: 'NOR', name: 'Noruega', flag: '🇳🇴',
+    stickers: [
+      { num: 'NOR-1', name: 'Escudo', foil: true },
+      { num: 'NOR-2', name: 'Orjan Nyland' },
+      { num: 'NOR-3', name: 'Julian Ryerson' },
+      { num: 'NOR-4', name: 'Leo Ostigård' },
+      { num: 'NOR-5', name: 'Kristoffer Vassbakk Ajer' },
+      { num: 'NOR-6', name: 'Marcus Holmgren Pedersen' },
+      { num: 'NOR-7', name: 'David Møller Wolfe' },
+      { num: 'NOR-8', name: 'Torbjørn Heggem' },
+      { num: 'NOR-9', name: 'Morten Thorsby' },
+      { num: 'NOR-10', name: 'Martin Ødegaard' },
+      { num: 'NOR-11', name: 'Sander Berge' },
+      { num: 'NOR-12', name: 'Andreas Schjelderup' },
+      { num: 'NOR-13', name: 'Foto del Equipo', photo: true },
+      { num: 'NOR-14', name: 'Patrick Berg' },
+      { num: 'NOR-15', name: '⭐ Erling Haaland' },
+      { num: 'NOR-16', name: 'Alexander Sørloth' },
+      { num: 'NOR-17', name: 'Aron Dønnum' },
+      { num: 'NOR-18', name: 'Jorgen Strand Larsen' },
+      { num: 'NOR-19', name: 'Antonio Nusa' },
+      { num: 'NOR-20', name: 'Oscar Bobb' },
+    ]
+  },
+  {
+    id: 'NZL', name: 'Nueva Zelanda', flag: '🇳🇿',
+    stickers: [
+      { num: 'NZL-1', name: 'Escudo', foil: true },
+      { num: 'NZL-2', name: 'Max Crocombe Payne' },
+      { num: 'NZL-3', name: 'Alex Paulsen' },
+      { num: 'NZL-4', name: 'Michael Boxall' },
+      { num: 'NZL-5', name: 'Liberato Cacace' },
+      { num: 'NZL-6', name: 'Tim Payne' },
+      { num: 'NZL-7', name: 'Tyler Bindon' },
+      { num: 'NZL-8', name: 'Francis de Vries' },
+      { num: 'NZL-9', name: 'Finn Surman' },
+      { num: 'NZL-10', name: 'Joe Bell' },
+      { num: 'NZL-11', name: 'Sarpreet Singh' },
+      { num: 'NZL-12', name: 'Ryan Thomas' },
+      { num: 'NZL-13', name: 'Foto del Equipo', photo: true },
+      { num: 'NZL-14', name: 'Matthew Garbett' },
+      { num: 'NZL-15', name: 'Marko Stamenić' },
+      { num: 'NZL-16', name: 'Ben Old' },
+      { num: 'NZL-17', name: 'Chris Wood' },
+      { num: 'NZL-18', name: 'Elijah Just' },
+      { num: 'NZL-19', name: 'Callum McCowatt' },
+      { num: 'NZL-20', name: 'Kosta Barbarouses' },
+    ]
+  },
+  {
+    id: 'PAN', name: 'Panamá', flag: '🇵🇦',
+    stickers: [
+      { num: 'PAN-1', name: 'Escudo', foil: true },
+      { num: 'PAN-2', name: 'Orlando Mosquera' },
+      { num: 'PAN-3', name: 'Luis Mejia' },
+      { num: 'PAN-4', name: 'Fidel Escobar' },
+      { num: 'PAN-5', name: 'Andres Andrade' },
+      { num: 'PAN-6', name: 'Michael Amir Murillo' },
+      { num: 'PAN-7', name: 'Eric Davis' },
+      { num: 'PAN-8', name: 'Jose Cordoba' },
+      { num: 'PAN-9', name: 'Cesar Blackman' },
+      { num: 'PAN-10', name: 'Cristian Martinez' },
+      { num: 'PAN-11', name: 'Aníbal Godoy' },
+      { num: 'PAN-12', name: 'Adalberto Carrasquilla' },
+      { num: 'PAN-13', name: 'Foto del Equipo', photo: true },
+      { num: 'PAN-14', name: 'Édgar Bárcenas' },
+      { num: 'PAN-15', name: 'Carlos Harvey' },
+      { num: 'PAN-16', name: 'Ismael Díaz' },
+      { num: 'PAN-17', name: 'Jose Fajardo' },
+      { num: 'PAN-18', name: 'Cecilio Waterman' },
+      { num: 'PAN-19', name: 'Jose Luiz Rodriguez' },
+      { num: 'PAN-20', name: 'Alberto Quintero' },
+    ]
+  },
+  {
+    id: 'PAR', name: 'Paraguay', flag: '🇵🇾',
+    stickers: [
+      { num: 'PAR-1', name: 'Escudo', foil: true },
+      { num: 'PAR-2', name: 'Roberto Fernandez' },
+      { num: 'PAR-3', name: 'Orlando Gill' },
+      { num: 'PAR-4', name: 'Gustavo Gomez' },
+      { num: 'PAR-5', name: 'Fabián Balbuena' },
+      { num: 'PAR-6', name: 'Juan José Cáceres' },
+      { num: 'PAR-7', name: 'Omar Alderete' },
+      { num: 'PAR-8', name: 'Junior Alonso' },
+      { num: 'PAR-9', name: 'Mathías Villasanti' },
+      { num: 'PAR-10', name: 'Diego Gomez' },
+      { num: 'PAR-11', name: 'Damián Bobadilla' },
+      { num: 'PAR-12', name: 'Andres Cubas' },
+      { num: 'PAR-13', name: 'Foto del Equipo', photo: true },
+      { num: 'PAR-14', name: 'Matias Galarza Fonda' },
+      { num: 'PAR-15', name: 'Julio Enciso' },
+      { num: 'PAR-16', name: 'Alejandro Romero Gamarra' },
+      { num: 'PAR-17', name: '⭐ Miguel Almirón' },
+      { num: 'PAR-18', name: 'Ramon Sosa' },
+      { num: 'PAR-19', name: 'Angel Romero' },
+      { num: 'PAR-20', name: 'Antonio Sanabria' },
+    ]
+  },
+  {
+    id: 'POR', name: 'Portugal', flag: '🇵🇹',
+    stickers: [
+      { num: 'POR-1', name: 'Escudo', foil: true },
+      { num: 'POR-2', name: 'Diogo Costa' },
+      { num: 'POR-3', name: 'Jose Sa' },
+      { num: 'POR-4', name: 'Ruben Dias' },
+      { num: 'POR-5', name: 'João Cancelo' },
+      { num: 'POR-6', name: 'Diogo Dalot' },
+      { num: 'POR-7', name: 'Nuno Mendes' },
+      { num: 'POR-8', name: 'Gonçalo Inácio' },
+      { num: 'POR-9', name: 'Bernardo Silva' },
+      { num: 'POR-10', name: 'Bruno Fernandes' },
+      { num: 'POR-11', name: 'Ruben Neves' },
+      { num: 'POR-12', name: 'Vitinha' },
+      { num: 'POR-13', name: 'Foto del Equipo', photo: true },
+      { num: 'POR-14', name: 'João Neves' },
+      { num: 'POR-15', name: '⭐ Cristiano Ronaldo' },
+      { num: 'POR-16', name: 'Francisco Trincao' },
+      { num: 'POR-17', name: 'João Felix' },
+      { num: 'POR-18', name: 'Gonçalo Ramos' },
+      { num: 'POR-19', name: 'Pedro Neto' },
+      { num: 'POR-20', name: 'Rafael Leão' },
+    ]
+  },
+  {
+    id: 'QAT', name: 'Qatar', flag: '🇶🇦',
+    stickers: [
+      { num: 'QAT-1', name: 'Escudo', foil: true },
+      { num: 'QAT-2', name: 'Meshaal Barsham' },
+      { num: 'QAT-3', name: 'Sultan Albrake' },
+      { num: 'QAT-4', name: 'Lucas Mendes' },
+      { num: 'QAT-5', name: 'Homam Ahmed' },
+      { num: 'QAT-6', name: 'Boualem Khoukhi' },
+      { num: 'QAT-7', name: 'Pedro Miguel' },
+      { num: 'QAT-8', name: 'Tarek Salman' },
+      { num: 'QAT-9', name: 'Mohamed Al-Mannai' },
+      { num: 'QAT-10', name: 'Karim Boudiaf' },
+      { num: 'QAT-11', name: 'Assim Madibo' },
+      { num: 'QAT-12', name: 'Ahmed Fatehi' },
+      { num: 'QAT-13', name: 'Foto del Equipo', photo: true },
+      { num: 'QAT-14', name: 'Mohammed Waad' },
+      { num: 'QAT-15', name: 'Abdulaziz Hatem' },
+      { num: 'QAT-16', name: 'Hassan Al-Haydos' },
+      { num: 'QAT-17', name: 'Edmilson Junior' },
+      { num: 'QAT-18', name: 'Akram Hassan Afif' },
+      { num: 'QAT-19', name: 'Ahmed Al Ganehi' },
+      { num: 'QAT-20', name: 'Almoez Ali' },
+    ]
+  },
+  {
+    id: 'RSA', name: 'Sudáfrica', flag: '🇿🇦',
+    stickers: [
+      { num: 'RSA-1', name: 'Escudo', foil: true },
+      { num: 'RSA-2', name: 'Ronwen Williams' },
+      { num: 'RSA-3', name: 'Sipho Chaine' },
+      { num: 'RSA-4', name: 'Aubrey Modiba' },
+      { num: 'RSA-5', name: 'Samukele Kabini' },
+      { num: 'RSA-6', name: 'Mbekezeli Mbokazi' },
+      { num: 'RSA-7', name: 'Khulumani Ndamane' },
+      { num: 'RSA-8', name: 'Siyabonga Ngezana' },
+      { num: 'RSA-9', name: 'Khuliso Mudau' },
+      { num: 'RSA-10', name: 'Nkosinathi Sibisi' },
+      { num: 'RSA-11', name: 'Teboho Mokoena' },
+      { num: 'RSA-12', name: 'Thalente Mbatha' },
+      { num: 'RSA-13', name: 'Foto del Equipo', photo: true },
+      { num: 'RSA-14', name: 'Bathasi Aubaas' },
+      { num: 'RSA-15', name: 'Yaya Sithole' },
+      { num: 'RSA-16', name: 'Sipho Mbule' },
+      { num: 'RSA-17', name: 'Lyle Foster' },
+      { num: 'RSA-18', name: 'Iqraam Rayners' },
+      { num: 'RSA-19', name: 'Mohau Nkota' },
+      { num: 'RSA-20', name: 'Oswin Appollis' },
+    ]
+  },
+  {
+    id: 'SCO', name: 'Escocia', flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+    stickers: [
+      { num: 'SCO-1', name: 'Escudo', foil: true },
+      { num: 'SCO-2', name: 'Angus Gunn' },
+      { num: 'SCO-3', name: 'Jack Hendry' },
+      { num: 'SCO-4', name: 'Kieran Tierney' },
+      { num: 'SCO-5', name: 'Aaron Hickey' },
+      { num: 'SCO-6', name: 'Andrew Robertson' },
+      { num: 'SCO-7', name: 'Scott McKenna' },
+      { num: 'SCO-8', name: 'John Souttar' },
+      { num: 'SCO-9', name: 'Anthony Ralston' },
+      { num: 'SCO-10', name: 'Grant Hanley' },
+      { num: 'SCO-11', name: 'Scott McTominay' },
+      { num: 'SCO-12', name: 'Billy Gilmour' },
+      { num: 'SCO-13', name: 'Foto del Equipo', photo: true },
+      { num: 'SCO-14', name: 'Lewis Ferguson' },
+      { num: 'SCO-15', name: 'Ryan Christie' },
+      { num: 'SCO-16', name: 'Kenny McLean' },
+      { num: 'SCO-17', name: 'John McGinn' },
+      { num: 'SCO-18', name: 'Lyndon Dykes' },
+      { num: 'SCO-19', name: 'Che Adams' },
+      { num: 'SCO-20', name: 'Ben Gannon-Doak' },
+    ]
+  },
+  {
+    id: 'SEN', name: 'Senegal', flag: '🇸🇳',
+    stickers: [
+      { num: 'SEN-1', name: 'Escudo', foil: true },
+      { num: 'SEN-2', name: 'Eduardo Mendy' },
+      { num: 'SEN-3', name: 'Yehvann Diouf' },
+      { num: 'SEN-4', name: 'Moussa Niakhaté' },
+      { num: 'SEN-5', name: 'Abdoulaye Seck' },
+      { num: 'SEN-6', name: 'Ismail Jakobs' },
+      { num: 'SEN-7', name: 'El Hadji Malick Diouf' },
+      { num: 'SEN-8', name: 'Kalidou Koulibaly' },
+      { num: 'SEN-9', name: 'Idrissa Gana Gueye' },
+      { num: 'SEN-10', name: 'Pape Matar Sarr' },
+      { num: 'SEN-11', name: 'Pape Gueye' },
+      { num: 'SEN-12', name: 'Habib Diarra' },
+      { num: 'SEN-13', name: 'Foto del Equipo', photo: true },
+      { num: 'SEN-14', name: 'Lamine Camara' },
+      { num: 'SEN-15', name: 'Sadio Mané' },
+      { num: 'SEN-16', name: 'Ismaïla Sarr' },
+      { num: 'SEN-17', name: 'Boulaye Dia' },
+      { num: 'SEN-18', name: 'Iliman Ndiaye' },
+      { num: 'SEN-19', name: 'Nicolas Jackson' },
+      { num: 'SEN-20', name: 'Krepin Diatta' },
+    ]
+  },
+  {
+    id: 'SUI', name: 'Suiza', flag: '🇨🇭',
+    stickers: [
+      { num: 'SUI-1', name: 'Escudo', foil: true },
+      { num: 'SUI-2', name: 'Gregor Kobel' },
+      { num: 'SUI-3', name: 'Yvon Mvogo' },
+      { num: 'SUI-4', name: 'Manuel Akanji' },
+      { num: 'SUI-5', name: 'Ricardo Rodriguez' },
+      { num: 'SUI-6', name: 'Nico Elvedi' },
+      { num: 'SUI-7', name: 'Aurèle Amenda' },
+      { num: 'SUI-8', name: 'Silvan Widmer' },
+      { num: 'SUI-9', name: 'Granit Xhaka' },
+      { num: 'SUI-10', name: 'Denis Zakaria' },
+      { num: 'SUI-11', name: 'Remo Freuler' },
+      { num: 'SUI-12', name: 'Fabian Rieder' },
+      { num: 'SUI-13', name: 'Foto del Equipo', photo: true },
+      { num: 'SUI-14', name: 'Ardon Jashari' },
+      { num: 'SUI-15', name: 'Johan Manzambi' },
+      { num: 'SUI-16', name: 'Michel Aebischer' },
+      { num: 'SUI-17', name: 'Breel Embolo' },
+      { num: 'SUI-18', name: 'Ruben Vargas' },
+      { num: 'SUI-19', name: 'Dan Ndoye' },
+      { num: 'SUI-20', name: 'Zeki Amdouni' },
+    ]
+  },
+  {
+    id: 'SWE', name: 'Suecia', flag: '🇸🇪',
+    stickers: [
+      { num: 'SWE-1', name: 'Escudo', foil: true },
+      { num: 'SWE-2', name: 'Victor Johansson' },
+      { num: 'SWE-3', name: 'Isak Hien' },
+      { num: 'SWE-4', name: 'Gabriel Gudmundsson' },
+      { num: 'SWE-5', name: 'Emil Holm' },
+      { num: 'SWE-6', name: 'Victor Nilsson Lindelöf' },
+      { num: 'SWE-7', name: 'Gustaf Lagerbielke' },
+      { num: 'SWE-8', name: 'Lucas Bergvall' },
+      { num: 'SWE-9', name: 'Hugo Larsson' },
+      { num: 'SWE-10', name: 'Jesper Karlström' },
+      { num: 'SWE-11', name: 'Yasin Ayari' },
+      { num: 'SWE-12', name: 'Mattias Svanberg' },
+      { num: 'SWE-13', name: 'Foto del Equipo', photo: true },
+      { num: 'SWE-14', name: 'Daniel Svensson' },
+      { num: 'SWE-15', name: 'Ken Sema' },
+      { num: 'SWE-16', name: 'Roony Bardghji' },
+      { num: 'SWE-17', name: 'Dejan Kulusevski' },
+      { num: 'SWE-18', name: 'Anthony Elanga' },
+      { num: 'SWE-19', name: 'Alexander Isak' },
+      { num: 'SWE-20', name: 'Viktor Gyökeres' },
+    ]
+  },
+  {
+    id: 'TUN', name: 'Túnez', flag: '🇹🇳',
+    stickers: [
+      { num: 'TUN-1', name: 'Escudo', foil: true },
+      { num: 'TUN-2', name: 'Bechir Ben Said' },
+      { num: 'TUN-3', name: 'Aymen Dahmen' },
+      { num: 'TUN-4', name: 'Van Valery' },
+      { num: 'TUN-5', name: 'Montassar Talbi' },
+      { num: 'TUN-6', name: 'Yassine Meriah' },
+      { num: 'TUN-7', name: 'Ali Abdi' },
+      { num: 'TUN-8', name: 'Dylan Bronn' },
+      { num: 'TUN-9', name: 'Ellyes Skhiri' },
+      { num: 'TUN-10', name: 'Aissa Laidouni' },
+      { num: 'TUN-11', name: 'Ferjani Sassi' },
+      { num: 'TUN-12', name: 'Mohamed Ali Ben Romdhane' },
+      { num: 'TUN-13', name: 'Foto del Equipo', photo: true },
+      { num: 'TUN-14', name: 'Hannibal Mejbri' },
+      { num: 'TUN-15', name: 'Elias Achouri' },
+      { num: 'TUN-16', name: 'Elias Saad' },
+      { num: 'TUN-17', name: 'Hazem Mastouri' },
+      { num: 'TUN-18', name: 'Ismael Gharbi' },
+      { num: 'TUN-19', name: 'Sayfallah Ltaief' },
+      { num: 'TUN-20', name: 'Naim Sliti' },
+    ]
+  },
+  {
+    id: 'TUR', name: 'Turquía', flag: '🇹🇷',
+    stickers: [
+      { num: 'TUR-1', name: 'Escudo', foil: true },
+      { num: 'TUR-2', name: 'Ugurcan Cakir' },
+      { num: 'TUR-3', name: 'Mert Muldur' },
+      { num: 'TUR-4', name: 'Zeki Celik' },
+      { num: 'TUR-5', name: 'Abdulkerim Bardakci' },
+      { num: 'TUR-6', name: 'Caglar Soyuncu' },
+      { num: 'TUR-7', name: 'Merih Demiral' },
+      { num: 'TUR-8', name: 'Ferdi Kadioglu' },
+      { num: 'TUR-9', name: 'Kaan Ayhan' },
+      { num: 'TUR-10', name: 'Ismail Yuksek' },
+      { num: 'TUR-11', name: 'Hakan Calhanoglu' },
+      { num: 'TUR-12', name: 'Orkun Kokcu' },
+      { num: 'TUR-13', name: 'Foto del Equipo', photo: true },
+      { num: 'TUR-14', name: 'Arda Guler' },
+      { num: 'TUR-15', name: 'Irfan Can Kahvecu' },
+      { num: 'TUR-16', name: 'Yunus Akgun' },
+      { num: 'TUR-17', name: 'Can Uzun' },
+      { num: 'TUR-18', name: 'Baris Alper Yilmaz' },
+      { num: 'TUR-19', name: 'Kerem Akturkoglu' },
+      { num: 'TUR-20', name: 'Kenan Yildiz' },
+    ]
+  },
+  {
+    id: 'URU', name: 'Uruguay', flag: '🇺🇾',
+    stickers: [
+      { num: 'URU-1', name: 'Escudo', foil: true },
+      { num: 'URU-2', name: 'Sergio Rochet' },
+      { num: 'URU-3', name: 'Santiago Mele' },
+      { num: 'URU-4', name: 'Ronald Araujo' },
+      { num: 'URU-5', name: 'José María Giménez' },
+      { num: 'URU-6', name: 'Sebastian Caceres' },
+      { num: 'URU-7', name: 'Mathias Olivera' },
+      { num: 'URU-8', name: 'Guillermo Varela' },
+      { num: 'URU-9', name: 'Nahitan Nandez' },
+      { num: 'URU-10', name: 'Federico Valverde' },
+      { num: 'URU-11', name: 'Giorgian De Arrascaeta' },
+      { num: 'URU-12', name: 'Rodrigo Bentancur' },
+      { num: 'URU-13', name: 'Foto del Equipo', photo: true },
+      { num: 'URU-14', name: 'Manuel Ugarte' },
+      { num: 'URU-15', name: 'Nicolás de la Cruz' },
+      { num: 'URU-16', name: 'Maxi Araujo' },
+      { num: 'URU-17', name: 'Darwin Núñez' },
+      { num: 'URU-18', name: 'Federico Viñas' },
+      { num: 'URU-19', name: 'Rodrigo Aguirre' },
+      { num: 'URU-20', name: 'Facundo Pellistri' },
+    ]
+  },
+  {
+    id: 'USA', name: 'Estados Unidos', flag: '🇺🇸',
+    stickers: [
+      { num: 'USA-1', name: 'Escudo', foil: true },
+      { num: 'USA-2', name: 'Matt Freese' },
+      { num: 'USA-3', name: 'Chris Richards' },
+      { num: 'USA-4', name: 'Tim Ream' },
+      { num: 'USA-5', name: 'Mark McKenzie' },
+      { num: 'USA-6', name: 'Alex Freeman' },
+      { num: 'USA-7', name: 'Antonee Robinson' },
+      { num: 'USA-8', name: 'Tyler Adams' },
+      { num: 'USA-9', name: 'Tanner Tessmann' },
+      { num: 'USA-10', name: 'Weston McKennie' },
+      { num: 'USA-11', name: 'Christian Roldan' },
+      { num: 'USA-12', name: 'Timothy Weah' },
+      { num: 'USA-13', name: 'Foto del Equipo', photo: true },
+      { num: 'USA-14', name: 'Diego Luna' },
+      { num: 'USA-15', name: 'Malik Tillman' },
+      { num: 'USA-16', name: '⭐ Christian Pulisic' },
+      { num: 'USA-17', name: 'Brenden Aaronson' },
+      { num: 'USA-18', name: 'Ricardo Pepi' },
+      { num: 'USA-19', name: 'Haji Wright' },
+      { num: 'USA-20', name: 'Folarin Balogun' },
+    ]
+  },
+  {
+    id: 'UZB', name: 'Uzbekistán', flag: '🇺🇿',
+    stickers: [
+      { num: 'UZB-1', name: 'Escudo', foil: true },
+      { num: 'UZB-2', name: 'Utkir Yusupov' },
+      { num: 'UZB-3', name: 'Farrukh Savfiev' },
+      { num: 'UZB-4', name: 'Sherzod Nasrullaev' },
+      { num: 'UZB-5', name: 'Umar Eshmurodov' },
+      { num: 'UZB-6', name: 'Husniddin Aliqulov' },
+      { num: 'UZB-7', name: 'Rustamjon Ashurmatov' },
+      { num: 'UZB-8', name: 'Khojiakbar Alijonov' },
+      { num: 'UZB-9', name: 'Abdukodir Khusanov' },
+      { num: 'UZB-10', name: 'Odiljon Hamrobekov' },
+      { num: 'UZB-11', name: 'Otabek Shukurov' },
+      { num: 'UZB-12', name: 'Jamshid Iskanderov' },
+      { num: 'UZB-13', name: 'Foto del Equipo', photo: true },
+      { num: 'UZB-14', name: 'Azizbek Turgunboev' },
+      { num: 'UZB-15', name: 'Khojimat Erkinov' },
+      { num: 'UZB-16', name: 'Eldor Shomurodov' },
+      { num: 'UZB-17', name: 'Oston Urunov' },
+      { num: 'UZB-18', name: 'Jaloliddin Masharipov' },
+      { num: 'UZB-19', name: 'Igor Sergeev' },
+      { num: 'UZB-20', name: 'Abbosbek Fayzullaev' },
+    ]
+  },
+  {
+    id: 'EXTRA', name: 'Estampas Extra', flag: '✨',
+    stickers: [
+      { num: 'EXT-1', name: 'Lionel Messi (Argentina)', extra: true },
+      { num: 'EXT-2', name: 'Jérémy Doku (Bélgica)', extra: true },
+      { num: 'EXT-3', name: 'Vinícius Júnior (Brasil)', extra: true },
+      { num: 'EXT-4', name: 'Alphonso Davies (Canadá)', extra: true },
+      { num: 'EXT-5', name: 'Luis Díaz (Colombia)', extra: true },
+      { num: 'EXT-6', name: 'Luka Modrić (Croacia)', extra: true },
+      { num: 'EXT-7', name: 'Moisés Caicedo (Ecuador)', extra: true },
+      { num: 'EXT-8', name: 'Mohamed Salah (Egipto)', extra: true },
+      { num: 'EXT-9', name: 'Jude Bellingham (Inglaterra)', extra: true },
+      { num: 'EXT-10', name: 'Kylian Mbappé (Francia)', extra: true },
+      { num: 'EXT-11', name: 'Florian Wirtz (Alemania)', extra: true },
+      { num: 'EXT-12', name: 'Raúl Jiménez (México)', extra: true },
+      { num: 'EXT-13', name: 'Achraf Hakimi (Marruecos)', extra: true },
+      { num: 'EXT-14', name: 'Cody Gakpo (Países Bajos)', extra: true },
+      { num: 'EXT-15', name: 'Erling Haaland (Noruega)', extra: true },
+      { num: 'EXT-16', name: 'Cristiano Ronaldo (Portugal)', extra: true },
+      { num: 'EXT-17', name: 'Heung-min Son (Corea del Sur)', extra: true },
+      { num: 'EXT-18', name: 'Lamine Yamal (España)', extra: true },
+      { num: 'EXT-19', name: 'Christian Pulisic (Estados Unidos)', extra: true },
+      { num: 'EXT-20', name: 'Federico Valverde (Uruguay)', extra: true },
+    ]
+  },
+  {
+    id: 'CC', name: 'Coca-Cola Exclusivas', flag: '🥤',
+    stickers: [
+      { num: 'CC-1', name: 'Lamine Yamal (España)', coca: true },
+      { num: 'CC-2', name: 'Joshua Kimmich (Alemania)', coca: true },
+      { num: 'CC-3', name: 'Harry Kane (Inglaterra)', coca: true },
+      { num: 'CC-4', name: 'Santiago Giménez (México)', coca: true },
+      { num: 'CC-5', name: 'Joško Gvardiol (Croacia)', coca: true },
+      { num: 'CC-6', name: 'Federico Valverde (Uruguay)', coca: true },
+      { num: 'CC-7', name: 'Jefferson Lerma (Colombia)', coca: true },
+      { num: 'CC-8', name: 'Enner Valencia (Ecuador)', coca: true },
+      { num: 'CC-9', name: 'Gabriel Magalhães (Brasil)', coca: true },
+      { num: 'CC-10', name: 'Virgil van Dijk (Países Bajos)', coca: true },
+      { num: 'CC-11', name: 'Alphonso Davies (Canadá)', coca: true },
+      { num: 'CC-12', name: 'Emiliano Martínez (Argentina)', coca: true },
+      { num: 'CC-13', name: 'Raúl Jiménez (México)', coca: true },
+      { num: 'CC-14', name: 'Lautaro Martínez (Argentina)', coca: true },
+    ]
+  }
+];
+
+// ========== GRUPOS MUNDIALISTAS ==========
+const GRUPOS = [
+  { letra: 'A', equipos: ['MEX', 'RSA', 'KOR', 'CZE'] },
+  { letra: 'B', equipos: ['CAN', 'BIH', 'QAT', 'SUI'] },
+  { letra: 'C', equipos: ['BRA', 'MAR', 'HAI', 'SCO'] },
+  { letra: 'D', equipos: ['USA', 'PAR', 'AUS', 'TUR'] },
+  { letra: 'E', equipos: ['GER', 'CIV', 'ECU', 'CUR'] },
+  { letra: 'F', equipos: ['NED', 'SWE', 'TUN', 'JPN'] },
+  { letra: 'G', equipos: ['BEL', 'EGY', 'IRN', 'NZL'] },
+  { letra: 'H', equipos: ['ESP', 'CPV', 'KSA', 'URU'] },
+  { letra: 'I', equipos: ['FRA', 'SEN', 'IRQ', 'NOR'] },
+  { letra: 'J', equipos: ['ARG', 'ALG', 'AUT', 'JOR'] },
+  { letra: 'K', equipos: ['POR', 'COD', 'UZB', 'COL'] },
+  { letra: 'L', equipos: ['ENG', 'CRO', 'GHA', 'PAN'] },
+];
+const SECCION_GRUPO = {};
+GRUPOS.forEach(g => g.equipos.forEach(id => SECCION_GRUPO[id] = g.letra));
+
+// ========== STATE ==========
+const TOTAL = ALL_SECTIONS.reduce((sum, s) => sum + s.stickers.length, 0);
+let owned = new Set(JSON.parse(localStorage.getItem('wc2026_owned') || '[]'));
+let currentFilter = 'all';
+let searchTerm = '';
+let collapsedSections = new Set(JSON.parse(localStorage.getItem('wc2026_collapsed') || '[]'));
+
+function saveState() {
+  localStorage.setItem('wc2026_owned', JSON.stringify([...owned]));
+  localStorage.setItem('wc2026_collapsed', JSON.stringify([...collapsedSections]));
+}
+
+function updateStats() {
+  const n = owned.size;
+  document.getElementById('stat-owned').textContent = n;
+  document.getElementById('stat-missing').textContent = TOTAL - n;
+  const pct = Math.round(n / TOTAL * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+function setFilter(f) {
+  currentFilter = f;
+  ['all','missing','owned'].forEach(x => document.getElementById('btn-'+x).classList.toggle('active', x===f));
+  renderAll();
+}
+
+function filterStickers() {
+  searchTerm = document.getElementById('search').value.toLowerCase();
+  renderAll();
+}
+
+function resetAll() {
+  if (!confirm('¿Estás seguro de que quieres reiniciar todo el álbum?')) return;
+  owned.clear();
+  saveState();
+  updateStats();
+  renderAll();
+}
+
+function toggleSticker(key) {
+  if (owned.has(key)) owned.delete(key);
+  else owned.add(key);
+  saveState();
+  updateStats();
+  const el = document.getElementById('stk-' + key);
+  if (el) el.classList.toggle('owned', owned.has(key));
+  // update section count
+  const sectionId = key.split('-')[0];
+  updateSectionCount(sectionId);
+}
+
+function updateSectionCount(sectionId) {
+  const sec = ALL_SECTIONS.find(s => s.id === sectionId);
+  if (!sec) return;
+  const total = sec.stickers.length;
+  const have = sec.stickers.filter(s => owned.has(sectionId + '-' + s.num)).length;
+  const el = document.getElementById('sec-count-' + sectionId);
+  if (el) el.innerHTML = `<span>${have}</span>/${total}`;
+  const bar = document.getElementById('sec-bar-' + sectionId);
+  if (bar) bar.style.width = (have / total * 100) + '%';
+}
+
+function toggleSection(sectionId) {
+  const secEl = document.getElementById('section-' + sectionId);
+  if (!secEl) return;
+  if (collapsedSections.has(sectionId)) {
+    collapsedSections.delete(sectionId);
+    secEl.classList.remove('collapsed');
+  } else {
+    collapsedSections.add(sectionId);
+    secEl.classList.add('collapsed');
+  }
+  saveState();
+}
+
+function renderSectionHTML(section) {
+  const filteredStickers = section.stickers.filter(s => {
+    const key = section.id + '-' + s.num;
+    const matchSearch = !searchTerm ||
+      s.name.toLowerCase().includes(searchTerm) ||
+      s.num.toLowerCase().includes(searchTerm) ||
+      section.name.toLowerCase().includes(searchTerm);
+    const matchFilter = currentFilter === 'all' ||
+      (currentFilter === 'owned' && owned.has(key)) ||
+      (currentFilter === 'missing' && !owned.has(key));
+    return matchSearch && matchFilter;
+  });
+  if (filteredStickers.length === 0) return '';
+
+  const total = section.stickers.length;
+  const have = section.stickers.filter(s => owned.has(section.id + '-' + s.num)).length;
+  const isCollapsed = collapsedSections.has(section.id) && !searchTerm;
+  const pct = (have / total * 100).toFixed(0);
+
+  let html = `<div class="section ${isCollapsed ? 'collapsed' : ''}" id="section-${section.id}">`;
+  html += `<div class="section-header" onclick="toggleSection('${section.id}')">
+    <span class="section-flag">${section.flag}</span>
+    <span class="section-name">${section.name}</span>
+    <div style="display:flex;align-items:center;gap:10px;margin-left:auto;">
+      <div class="section-mini-bar"><div class="section-mini-fill" id="sec-bar-${section.id}" style="width:${pct}%"></div></div>
+      <span class="section-count" id="sec-count-${section.id}"><span>${have}</span>/${total}</span>
+      <span class="collapse-icon">▼</span>
+    </div>
+  </div>`;
+  html += `<div class="sticker-grid" style="max-height:${isCollapsed ? '0' : '9999px'}">`;
+
+  for (const s of filteredStickers) {
+    const key = section.id + '-' + s.num;
+    const isOwned = owned.has(key);
+    const isFoil = s.foil;
+    const isPhoto = s.photo;
+    const isExtra = s.extra;
+    const isCoca = s.coca;
+
+    let classes = 'sticker';
+    if (isOwned) classes += ' owned';
+    if (isFoil) classes += ' foil-sticker';
+
+    let tag = '';
+    if (isFoil) tag = '<span class="foil-badge">FOIL</span>';
+    else if (isPhoto) tag = '<span class="tag-photo">FOTO</span>';
+    else if (isExtra) tag = '<span class="tag-extra">EXTRA</span>';
+    else if (isCoca) tag = '<span class="tag-coca">COCA-COLA</span>';
+
+    html += `<div class="${classes}" id="stk-${key}" onclick="toggleSticker('${key}')">
+      <span class="sticker-num">${s.num}</span>
+      <div class="sticker-name">${s.name}</div>
+      ${tag}
+    </div>`;
+  }
+  html += '</div></div>';
+  return html;
+}
+
+function renderAll() {
+  const container = document.getElementById('main-content');
+  let html = '';
+  let anyVisible = false;
+
+  // Secciones especiales (FWC, EXTRA, CC) sin grupo
+  const specialIds = ['FWC', 'EXTRA', 'CC'];
+  const specialSections = ALL_SECTIONS.filter(s => specialIds.includes(s.id));
+  for (const section of specialSections) {
+    const s = renderSectionHTML(section);
+    if (s) { html += s; anyVisible = true; }
+  }
+
+  // Secciones por grupo A–L
+  for (const grupo of GRUPOS) {
+    let grupoHTML = '';
+    for (const equipoId of grupo.equipos) {
+      const section = ALL_SECTIONS.find(s => s.id === equipoId);
+      if (!section) continue;
+      const s = renderSectionHTML(section);
+      if (s) grupoHTML += s;
+    }
+    if (grupoHTML) {
+      anyVisible = true;
+      html += `<div class="group-header">⚽ GRUPO ${grupo.letra}</div>` + grupoHTML;
+    }
+  }
+
+  // Secciones que no están en ningún grupo ni son especiales
+  const todasEnGrupos = new Set([...specialIds, ...GRUPOS.flatMap(g => g.equipos)]);
+  for (const section of ALL_SECTIONS) {
+    if (!todasEnGrupos.has(section.id)) {
+      const s = renderSectionHTML(section);
+      if (s) { html += s; anyVisible = true; }
+    }
+  }
+
+  if (!anyVisible) {
+    html = `<div class="no-results">🔍 No se encontraron estampas con esa búsqueda</div>`;
+  }
+
+  container.innerHTML = html;
+  updateStats();
+}
+
+// Init
+renderAll();
+</script>
+</body>
+</html>
